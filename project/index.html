@@ -1,0 +1,173 @@
+><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>春节专题网站</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft YaHei", sans-serif;
+    background: #fff5f0;
+    overflow-y: auto;
+  }
+
+  /* -----------------------------------------
+     页面背景（手机+电脑都保持原比例完整显示）
+  ------------------------------------------ */
+  .page {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+
+    /* ⭐ 完整显示图片，不裁剪、不变形 */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-color: #fff5f0;
+
+    padding-bottom: 50px;
+  }
+
+  /* 一级背景 */
+  #page1 {
+    background-image: url("img/bg_level1.jpg");
+  }
+
+  /* 二级背景 */
+  #page2 {
+    background-image: url("img/bg_level2.jpg");
+  }
+
+  /* 返回按钮 */
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: #c40000;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 999;
+    display: none;
+  }
+
+  /* 一级页面标题 */
+  .level1-title {
+    font-size: 48px;
+    color: #c40000;
+    font-weight: bold;
+    text-align: center;
+    padding-top: 100px;
+    text-shadow: 0 0 6px white;
+  }
+
+  .level1-btn {
+    display: block;
+    width: 260px;
+    margin: 40px auto;
+    padding: 20px;
+    font-size: 28px;
+    color: white;
+    background: #d80000;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  /* 二级界面标题 */
+  .level2-title {
+    font-size: 36px;
+    color: #c40000;
+    text-align: center;
+    padding-top: 80px;
+    text-shadow: 0 0 6px white;
+  }
+
+  .menu-btn {
+    display: block;
+    width: 260px;
+    margin: 20px auto;
+    padding: 15px;
+    font-size: 24px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  /* 三级页面图片容器 */
+  .img-box {
+    width: 95%;
+    margin: 20px auto;
+  }
+
+  /* 三级长图：宽度自适应，不变形 */
+  .long-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 返回按钮 -->
+<div id="backBtn" class="back-btn" onclick="goBack()">返回</div>
+
+<!-- 一级页面 -->
+<div id="page1" class="page" style="display:block;">
+  <div class="level1-title">中国传统节日 · 春节</div>
+  <div class="level1-btn" onclick="goPage('page2')">进入春节介绍</div>
+</div>
+
+<!-- 二级页面 -->
+<div id="page2" class="page">
+  <div class="level2-title">春节 · 节日总览</div>
+  <div class="menu-btn" onclick="goPage('custom')">春节风俗</div>
+</div>
+
+<!-- 三级页面：长图 -->
+<div id="custom" class="page">
+  <div class="img-box">
+    <img src="img/custom_long.jpg" class="long-img">
+  </div>
+</div>
+
+<script>
+let historyStack = ["page1"];
+
+/* 切换页面 */
+function goPage(target){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById(target).style.display="block";
+  historyStack.push(target);
+
+  document.getElementById("backBtn").style.display =
+    (target === "page1") ? "none" : "block";
+}
+
+/* 返回 */
+function goBack(){
+  if(historyStack.length > 1){
+    historyStack.pop();
+    let last = historyStack[historyStack.length - 1];
+
+    document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+    document.getElementById(last).style.display="block";
+
+    document.getElementById("backBtn").style.display =
+      (last === "page1") ? "none" : "block";
+  }
+}
+</script>
+
+</body>
+</html>
+
